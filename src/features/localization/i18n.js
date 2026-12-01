@@ -316,7 +316,22 @@ const TRANSLATIONS = {
     footer_materials_title: "Материалы для закупщиков",
     footer_export_note: "Прямые экспортные поставки в Узбекистан, Казахстан, Россию, Кыргызстан и страны СНГ.",
     footer_employee_login: "Вход для сотрудников",
-    footer_city_country: "Таджикистан, Согдийская область"
+    footer_city_country: "Таджикистан, Согдийская область",
+    quality_materials_badge: "Справочник по материалам",
+    quality_materials_title: "Материалы и их свойства",
+    quality_materials_intro: "Сравните маркировку полимеров, рабочий диапазон и основные условия использования упаковки.",
+    quality_materials_mark: "Маркировка",
+    quality_materials_name: "Материал",
+    quality_materials_temp: "Рабочий диапазон",
+    quality_materials_recycling: "Переработка",
+    quality_materials_dishwasher: "Посудомоечная машина",
+    quality_materials_microwave: "Микроволновая печь",
+    quality_materials_food: "Контакт с пищей",
+    quality_materials_note: "Справочные значения могут отличаться в зависимости от состава и конструкции изделия. Используйте упаковку в посудомоечной машине и микроволновой печи только при наличии соответствующей маркировки на конкретном изделии.",
+    quality_material_hdpe: "Полиэтилен высокой плотности",
+    quality_material_ldpe: "Полиэтилен низкой плотности",
+    quality_material_bio_corn: "Биокомпозит на основе кукурузного крахмала",
+    quality_material_bio_wood: "Биокомпозит на основе древесного волокна"
   },
 
   en: {
@@ -630,7 +645,22 @@ const TRANSLATIONS = {
     footer_materials_title: "Procurement Materials",
     footer_export_note: "Direct export supplies to Uzbekistan, Kazakhstan, Russia, Kyrgyzstan, and CIS countries.",
     footer_employee_login: "Employee Login",
-    footer_city_country: "Sughd Region, Tajikistan"
+    footer_city_country: "Sughd Region, Tajikistan",
+    quality_materials_badge: "Material guide",
+    quality_materials_title: "Materials and their properties",
+    quality_materials_intro: "Compare polymer identification codes, working temperature ranges, and key packaging-use guidance.",
+    quality_materials_mark: "Material code",
+    quality_materials_name: "Material",
+    quality_materials_temp: "Working range",
+    quality_materials_recycling: "Recycling",
+    quality_materials_dishwasher: "Dishwasher",
+    quality_materials_microwave: "Microwave",
+    quality_materials_food: "Food contact",
+    quality_materials_note: "These reference values may vary with product composition and design. Use packaging in a dishwasher or microwave only when the specific product is marked as suitable.",
+    quality_material_hdpe: "High-density polyethylene",
+    quality_material_ldpe: "Low-density polyethylene",
+    quality_material_bio_corn: "Corn-starch-based biocomposite",
+    quality_material_bio_wood: "Wood-fiber-based biocomposite"
   },
 
   uz: {
@@ -944,7 +974,22 @@ const TRANSLATIONS = {
     footer_materials_title: "Xaridorlar uchun materiallar",
     footer_export_note: "O'zbekiston, Qozog'iston, Rossiya, Qirg'iziston va MDH davlatlariga to'g'ridan-to'g'ri eksport.",
     footer_employee_login: "Xodimlar kirishi",
-    footer_city_country: "Tojikiston, Sug'd viloyati"
+    footer_city_country: "Tojikiston, Sug'd viloyati",
+    quality_materials_badge: "Materiallar qo'llanmasi",
+    quality_materials_title: "Materiallar va ularning xususiyatlari",
+    quality_materials_intro: "Polimer markirovkasi, ish harorati oralig'i va qadoqdan foydalanish bo'yicha asosiy ma'lumotlarni solishtiring.",
+    quality_materials_mark: "Markirovka",
+    quality_materials_name: "Material",
+    quality_materials_temp: "Ish harorati oralig'i",
+    quality_materials_recycling: "Qayta ishlash",
+    quality_materials_dishwasher: "Idish yuvish mashinasi",
+    quality_materials_microwave: "Mikroto'lqinli pech",
+    quality_materials_food: "Oziq-ovqat bilan aloqa",
+    quality_materials_note: "Ma'lumot qiymatlari mahsulot tarkibi va tuzilishiga qarab farq qilishi mumkin. Qadoqni idish yuvish mashinasi yoki mikroto'lqinli pechda faqat mahsulotning o'zida tegishli belgi bo'lsa ishlating.",
+    quality_material_hdpe: "Yuqori zichlikdagi polietilen",
+    quality_material_ldpe: "Past zichlikdagi polietilen",
+    quality_material_bio_corn: "Makkajo'xori kraxmaliga asoslangan biokompozit",
+    quality_material_bio_wood: "Yog'och tolasiga asoslangan biokompozit"
   },
 
   kk: {
@@ -1258,7 +1303,22 @@ const TRANSLATIONS = {
     footer_materials_title: "Сатып алушыларға арналған материалдар",
     footer_export_note: "Өзбекстан, Қазақстан, Ресей, Қырғызстан және ТМД елдеріне тікелей экспорттық жеткізілімдер.",
     footer_employee_login: "Қызметкерлер үшін кіру",
-    footer_city_country: "Тәжікстан, Соғды облысы"
+    footer_city_country: "Тәжікстан, Соғды облысы",
+    quality_materials_badge: "Материалдар анықтамалығы",
+    quality_materials_title: "Материалдар және олардың қасиеттері",
+    quality_materials_intro: "Полимер таңбалауын, жұмыс температурасы ауқымын және қаптаманы пайдаланудың негізгі шарттарын салыстырыңыз.",
+    quality_materials_mark: "Таңбалау",
+    quality_materials_name: "Материал",
+    quality_materials_temp: "Жұмыс ауқымы",
+    quality_materials_recycling: "Қайта өңдеу",
+    quality_materials_dishwasher: "Ыдыс жуғыш машина",
+    quality_materials_microwave: "Микротолқынды пеш",
+    quality_materials_food: "Тағаммен жанасу",
+    quality_materials_note: "Анықтамалық мәндер өнімнің құрамы мен құрылымына қарай өзгеруі мүмкін. Қаптаманы ыдыс жуғыш машинада немесе микротолқынды пеште тек нақты өнімде тиісті таңба болған жағдайда пайдаланыңыз.",
+    quality_material_hdpe: "Тығыздығы жоғары полиэтилен",
+    quality_material_ldpe: "Тығыздығы төмен полиэтилен",
+    quality_material_bio_corn: "Жүгері крахмалы негізіндегі биокомпозит",
+    quality_material_bio_wood: "Ағаш талшығы негізіндегі биокомпозит"
   },
 
   kg: {}

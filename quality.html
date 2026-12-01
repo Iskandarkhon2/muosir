@@ -11,6 +11,153 @@
   <link rel="stylesheet" href="src/shared/styles/main.css?v=typography-2">
   <link rel="stylesheet" href="src/shared/styles/cinematic.css?v=header-12">
   <script type="module" src="src/app/theme.js"></script>
+  <style>
+    .material-table-scroll {
+      scrollbar-color: #475569 #0f172a;
+      scrollbar-width: thin;
+    }
+
+    .material-table {
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 900px;
+      width: 100%;
+    }
+
+    .material-table th,
+    .material-table td {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 1rem 0.875rem;
+    }
+
+    .material-table thead th {
+      background: rgba(15, 23, 42, 0.88);
+      border-bottom-color: rgba(34, 211, 238, 0.24);
+      color: #cbd5e1;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-align: center;
+      text-transform: uppercase;
+      vertical-align: bottom;
+    }
+
+    .material-table thead th:first-child {
+      border-top-left-radius: 1rem;
+    }
+
+    .material-table thead th:last-child {
+      border-top-right-radius: 1rem;
+    }
+
+    .material-table tbody tr:nth-child(even) {
+      background: rgba(148, 163, 184, 0.045);
+    }
+
+    .material-table tbody tr:hover {
+      background: rgba(34, 211, 238, 0.055);
+    }
+
+    .material-table tbody td {
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      text-align: center;
+    }
+
+    .material-table .material-name,
+    .material-table .material-code {
+      text-align: left;
+    }
+
+    .material-table .material-range {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .material-table-icon {
+      color: #22d3ee;
+      display: block;
+      height: 2rem;
+      margin: 0 auto 0.5rem;
+      width: 2rem;
+    }
+
+    .material-recycle-mark {
+      align-items: center;
+      color: #94a3b8;
+      display: inline-flex;
+      flex-direction: column;
+      font-size: 0.625rem;
+      font-weight: 700;
+      line-height: 1.15;
+      min-width: 2.5rem;
+      position: relative;
+    }
+
+    .material-recycle-mark svg {
+      display: none;
+    }
+
+    .material-recycle-mark::before {
+      content: "♻︎";
+      font-family: "Segoe UI Symbol", sans-serif;
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+
+    .material-recycle-mark::after {
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.5rem;
+      font-weight: 800;
+      left: 50%;
+      line-height: 1;
+      position: absolute;
+      top: 0.65rem;
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+
+    .material-recycle-mark[aria-label="01 PET"]::after { content: "01"; }
+    .material-recycle-mark[aria-label="05 PP"]::after { content: "05"; }
+    .material-recycle-mark[aria-label="06 PS"]::after { content: "06"; }
+    .material-recycle-mark[aria-label="02 HDPE"]::after { content: "02"; }
+    .material-recycle-mark[aria-label="04 LDPE"]::after { content: "04"; }
+    .material-recycle-mark[aria-label="07 OTHER"]::after { content: "07"; }
+
+    .material-recycle-header-icon {
+      font-family: "Segoe UI Symbol", sans-serif;
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .material-check {
+      color: #fb923c;
+      display: inline-flex;
+      height: 1.5rem;
+      vertical-align: middle;
+      width: 1.5rem;
+    }
+
+    .material-check svg {
+      height: 100%;
+      width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .material-table th,
+      .material-table td {
+        padding: 0.875rem 0.75rem;
+      }
+
+      .material-table tbody td {
+        font-size: 0.6875rem;
+      }
+    }
+  </style>
   <!-- Meta Pixel Code -->
   <script>
   !function(f,b,e,v,n,t,s)
@@ -188,6 +335,137 @@
             </p>
           </div>
 
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MATERIAL PROPERTIES ================= -->
+    <section class="py-16 md:py-20 border-b border-slate-800/80" aria-labelledby="material-properties-title">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-8">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-cyan-950/60 text-cyan-300 border border-cyan-500/25" data-i18n="quality_materials_badge">
+            Справочник по материалам
+          </span>
+          <h2 id="material-properties-title" class="text-2xl sm:text-3xl font-extrabold text-white mt-4" data-i18n="quality_materials_title">
+            Материалы и их свойства
+          </h2>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed" data-i18n="quality_materials_intro">
+            Сравните маркировку полимеров, рабочий диапазон и основные условия использования упаковки.
+          </p>
+        </div>
+
+        <div class="material-table-scroll overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/50 shadow-xl" tabindex="0" role="region" aria-label="Таблица свойств материалов">
+          <table class="material-table">
+            <caption class="sr-only" data-i18n="quality_materials_title">Материалы и их свойства</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="quality_materials_mark">Маркировка</th>
+                <th scope="col" data-i18n="quality_materials_name">Материал</th>
+                <th scope="col" data-i18n="quality_materials_temp">Рабочий диапазон</th>
+                <th scope="col">
+                  <span class="material-table-icon material-recycle-header-icon" aria-hidden="true">♻︎</span>
+                  <span data-i18n="quality_materials_recycling">Переработка</span>
+                </th>
+                <th scope="col">
+                  <svg class="material-table-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Посудомоечная машина">
+                    <path d="M9 10h30v29H9zM14 15h20v15H14zM14 35h20"/>
+                    <path d="M17 7c-2-2 2-3 0-5m7 5c-2-2 2-3 0-5m7 5c-2-2 2-3 0-5"/>
+                    <path d="M19 23h10m-5-5v10"/>
+                  </svg>
+                  <span data-i18n="quality_materials_dishwasher">Посудомоечная машина</span>
+                </th>
+                <th scope="col">
+                  <svg class="material-table-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Микроволновая печь">
+                    <rect x="4" y="9" width="40" height="30" rx="4"/>
+                    <rect x="9" y="14" width="23" height="20" rx="2"/>
+                    <circle cx="38" cy="17" r="1.5"/>
+                    <circle cx="38" cy="24" r="1.5"/>
+                    <circle cx="38" cy="31" r="1.5"/>
+                    <path d="M15 22c2-3 4-3 6 0s4 3 6 0m-12 5c2-3 4-3 6 0s4 3 6 0"/>
+                  </svg>
+                  <span data-i18n="quality_materials_microwave">Микроволновая печь</span>
+                </th>
+                <th scope="col">
+                  <svg class="material-table-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Для контакта с пищей">
+                    <path d="M12 5v13m-5-13v8a5 5 0 0 0 10 0V5m-5 13v25M29 5c-4 5-5 13-5 20h12V5c-4 0-7 3-7 8v12m1 0v18"/>
+                  </svg>
+                  <span data-i18n="quality_materials_food">Контакт с пищей</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="material-code"><span class="material-recycle-mark" aria-label="01 PET"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 5 4-2 4 2-2 3 4 6h-5l-3-4-2 2-2-5 2-2Zm13 13 5 1-1 5-2-1-3 6-3-4 3-5-2-1 3-2ZM9 19l-4 2-3-4 2-2-3-5h5l3 4 2-1 1 4-3 2Zm3 11 2 3h11l-1-3 5 1-2 5-2-2H14l-2-4Z"/></svg>01<br>PET</span></td>
+                <td class="material-name font-bold text-white">PET</td>
+                <td class="material-range">−40…+70 °C</td>
+                <td><span class="material-check" aria-label="Да"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-dasharray="1.5 2.2"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+                <td aria-label="Не указано">—</td>
+                <td aria-label="Не указано">—</td>
+                <td><span class="material-check" aria-label="Да"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-dasharray="1.5 2.2"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+              </tr>
+              <tr>
+                <td class="material-code"><span class="material-recycle-mark" aria-label="05 PP"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 5 4-2 4 2-2 3 4 6h-5l-3-4-2 2-2-5 2-2Zm13 13 5 1-1 5-2-1-3 6-3-4 3-5-2-1 3-2ZM9 19l-4 2-3-4 2-2-3-5h5l3 4 2-1 1 4-3 2Zm3 11 2 3h11l-1-3 5 1-2 5-2-2H14l-2-4Z"/></svg>05<br>PP</span></td>
+                <td class="material-name font-bold text-white">PP</td>
+                <td class="material-range">−20…+120 °C</td>
+                <td><span class="material-check" aria-label="Да"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-dasharray="1.5 2.2"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+                <td><span class="material-check" aria-label="Да"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-dasharray="1.5 2.2"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+                <td><span class="material-check" aria-label="Да"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-dasharray="1.5 2.2"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+                <td><span class="material-check" aria-label="Да"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-dasharray="1.5 2.2"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+              </tr>
+              <tr>
+                <td class="material-code"><span class="material-recycle-mark" aria-label="06 PS"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 5 4-2 4 2-2 3 4 6h-5l-3-4-2 2-2-5 2-2Zm13 13 5 1-1 5-2-1-3 6-3-4 3-5-2-1 3-2ZM9 19l-4 2-3-4 2-2-3-5h5l3 4 2-1 1 4-3 2Zm3 11 2 3h11l-1-3 5 1-2 5-2-2H14l-2-4Z"/></svg>06<br>PS</span></td>
+                <td class="material-name font-bold text-white">PS</td>
+                <td class="material-range">−4…+70 °C</td>
+                <td><span class="material-check" aria-label="Да"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-dasharray="1.5 2.2"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+                <td aria-label="Не указано">—</td>
+                <td aria-label="Не указано">—</td>
+                <td><span class="material-check" aria-label="Да"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-dasharray="1.5 2.2"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+              </tr>
+              <tr>
+                <td class="material-code"><span class="material-recycle-mark" aria-label="02 HDPE"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 5 4-2 4 2-2 3 4 6h-5l-3-4-2 2-2-5 2-2Zm13 13 5 1-1 5-2-1-3 6-3-4 3-5-2-1 3-2ZM9 19l-4 2-3-4 2-2-3-5h5l3 4 2-1 1 4-3 2Zm3 11 2 3h11l-1-3 5 1-2 5-2-2H14l-2-4Z"/></svg>02<br>HDPE</span></td>
+                <td class="material-name font-bold text-white" data-i18n="quality_material_hdpe">Полиэтилен высокой плотности</td>
+                <td class="material-range">−50…+80 °C</td>
+                <td><span class="material-check" aria-label="Да"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-dasharray="1.5 2.2"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+                <td aria-label="Не указано">—</td>
+                <td aria-label="Не указано">—</td>
+                <td><span class="material-check" aria-label="Да"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-dasharray="1.5 2.2"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+              </tr>
+              <tr>
+                <td class="material-code"><span class="material-recycle-mark" aria-label="04 LDPE"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 5 4-2 4 2-2 3 4 6h-5l-3-4-2 2-2-5 2-2Zm13 13 5 1-1 5-2-1-3 6-3-4 3-5-2-1 3-2ZM9 19l-4 2-3-4 2-2-3-5h5l3 4 2-1 1 4-3 2Zm3 11 2 3h11l-1-3 5 1-2 5-2-2H14l-2-4Z"/></svg>04<br>LDPE</span></td>
+                <td class="material-name font-bold text-white" data-i18n="quality_material_ldpe">Полиэтилен низкой плотности</td>
+                <td class="material-range">−50…+80 °C</td>
+                <td><span class="material-check" aria-label="Да"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-dasharray="1.5 2.2"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+                <td aria-label="Не указано">—</td>
+                <td aria-label="Не указано">—</td>
+                <td><span class="material-check" aria-label="Да"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-dasharray="1.5 2.2"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+              </tr>
+              <tr>
+                <td class="material-code"><span class="material-recycle-mark" aria-label="07 OTHER"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 5 4-2 4 2-2 3 4 6h-5l-3-4-2 2-2-5 2-2Zm13 13 5 1-1 5-2-1-3 6-3-4 3-5-2-1 3-2ZM9 19l-4 2-3-4 2-2-3-5h5l3 4 2-1 1 4-3 2Zm3 11 2 3h11l-1-3 5 1-2 5-2-2H14l-2-4Z"/></svg>07<br>OTHER</span></td>
+                <td class="material-name font-bold text-white" data-i18n="quality_material_bio_corn">Биокомпозит на основе кукурузного крахмала</td>
+                <td class="material-range">−20…+70 °C</td>
+                <td><span class="material-check" aria-label="Да"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-dasharray="1.5 2.2"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+                <td aria-label="Не указано">—</td>
+                <td aria-label="Не указано">—</td>
+                <td><span class="material-check" aria-label="Да"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-dasharray="1.5 2.2"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+              </tr>
+              <tr>
+                <td class="material-code"><span class="material-recycle-mark" aria-label="07 OTHER"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 5 4-2 4 2-2 3 4 6h-5l-3-4-2 2-2-5 2-2Zm13 13 5 1-1 5-2-1-3 6-3-4 3-5-2-1 3-2ZM9 19l-4 2-3-4 2-2-3-5h5l3 4 2-1 1 4-3 2Zm3 11 2 3h11l-1-3 5 1-2 5-2-2H14l-2-4Z"/></svg>07<br>OTHER</span></td>
+                <td class="material-name font-bold text-white" data-i18n="quality_material_bio_wood">Биокомпозит на основе древесного волокна</td>
+                <td class="material-range">−20…+70 °C</td>
+                <td><span class="material-check" aria-label="Да"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-dasharray="1.5 2.2"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+                <td aria-label="Не указано">—</td>
+                <td aria-label="Не указано">—</td>
+                <td><span class="material-check" aria-label="Да"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-dasharray="1.5 2.2"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-5 flex flex-col sm:flex-row sm:items-start gap-3 text-xs text-slate-400">
+          <span class="material-check flex-shrink-0" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-dasharray="1.5 2.2"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <p data-i18n="quality_materials_note">
+            Справочные значения могут отличаться в зависимости от состава и конструкции изделия. Используйте упаковку в посудомоечной машине и микроволновой печи только при наличии соответствующей маркировки на конкретном изделии.
+          </p>
         </div>
       </div>
     </section>
