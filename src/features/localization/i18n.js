@@ -1444,7 +1444,23 @@ Object.assign(TRANSLATIONS.kg, TRANSLATIONS.ru, {
   contacts_form_message_label: "Сиздин билдирүү же суроо",
   footer_rights: "Бардык укуктар корголгон. B2B полимер таңгактарын экспорттоо.",
   footer_nav_title: "Сайт бөлүмдөрү",
-  footer_city_country: "Тажикстан, Суғд облусу"
+  footer_city_country: "Тажикстан, Суғд облусу",
+  quality_materials_badge: "Материалдар боюнча колдонмо",
+  quality_materials_title: "Материалдар жана алардын касиеттери",
+  quality_materials_intro: "Полимердин белгилерин, иштөө температурасынын аралыгын жана таңгакты колдонуунун негизги шарттарын салыштырыңыз.",
+  quality_materials_mark: "Белгиси",
+  quality_materials_name: "Материал",
+  quality_materials_temp: "Иштөө аралыгы",
+  quality_materials_recycling: "Кайра иштетүү",
+  quality_materials_dishwasher: "Идиш жуугуч машина",
+  quality_materials_microwave: "Микротолкундуу меш",
+  quality_materials_food: "Тамак-аш менен байланыш",
+  quality_materials_note: "Маалыматтык көрсөткүчтөр буюмдун курамына жана түзүлүшүнө жараша айырмаланышы мүмкүн. Таңгакты идиш жуугуч машинада же микротолкундуу меште буюмдун өзүндө тиешелүү белги болгондо гана колдонуңуз.",
+  quality_materials_region: "Материалдардын касиеттери көрсөтүлгөн таблица",
+  quality_material_hdpe: "Жогорку тыгыздыктагы полиэтилен",
+  quality_material_ldpe: "Төмөн тыгыздыктагы полиэтилен",
+  quality_material_bio_corn: "Жүгөрү крахмалынын негизиндеги биокомпозит",
+  quality_material_bio_wood: "Жыгач буласынын негизиндеги биокомпозит"
 });
 
 class I18nEngine {

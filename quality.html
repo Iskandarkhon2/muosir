@@ -13,8 +13,10 @@
   <script type="module" src="src/app/theme.js"></script>
   <style>
     .material-table-scroll {
+      border-color: var(--border-default);
       scrollbar-color: #475569 #0f172a;
       scrollbar-width: thin;
+      background: var(--bg-surface);
     }
 
     .material-table {
@@ -26,14 +28,14 @@
 
     .material-table th,
     .material-table td {
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      border-bottom: 1px solid var(--border-subtle);
       padding: 1rem 0.875rem;
     }
 
     .material-table thead th {
-      background: rgba(15, 23, 42, 0.88);
-      border-bottom-color: rgba(34, 211, 238, 0.24);
-      color: #cbd5e1;
+      background: var(--bg-surface-elevated);
+      border-bottom-color: var(--border-default);
+      color: var(--text-primary);
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.06em;
@@ -51,11 +53,11 @@
     }
 
     .material-table tbody tr:nth-child(even) {
-      background: rgba(148, 163, 184, 0.045);
+      background: var(--bg-surface-elevated);
     }
 
     .material-table tbody tr:hover {
-      background: rgba(34, 211, 238, 0.055);
+      background: var(--accent-soft);
     }
 
     .material-table tbody td {
@@ -67,6 +69,10 @@
     .material-table .material-name,
     .material-table .material-code {
       text-align: left;
+    }
+
+    .material-table .material-name {
+      color: var(--text-primary);
     }
 
     .material-table .material-range {
@@ -84,14 +90,13 @@
 
     .material-recycle-mark {
       align-items: center;
-      color: #94a3b8;
+      color: var(--text-muted);
       display: inline-flex;
       flex-direction: column;
       font-size: 0.625rem;
       font-weight: 700;
       line-height: 1.15;
       min-width: 2.5rem;
-      position: relative;
     }
 
     .material-recycle-mark svg {
@@ -107,27 +112,8 @@
       margin-bottom: 0.2rem;
     }
 
-    .material-recycle-mark::after {
-      color: var(--text-primary);
-      font-family: var(--font-mono);
-      font-size: 0.5rem;
-      font-weight: 800;
-      left: 50%;
-      line-height: 1;
-      position: absolute;
-      top: 0.65rem;
-      transform: translateX(-50%);
-      z-index: 1;
-    }
-
-    .material-recycle-mark[aria-label="01 PET"]::after { content: "01"; }
-    .material-recycle-mark[aria-label="05 PP"]::after { content: "05"; }
-    .material-recycle-mark[aria-label="06 PS"]::after { content: "06"; }
-    .material-recycle-mark[aria-label="02 HDPE"]::after { content: "02"; }
-    .material-recycle-mark[aria-label="04 LDPE"]::after { content: "04"; }
-    .material-recycle-mark[aria-label="07 OTHER"]::after { content: "07"; }
-
     .material-recycle-header-icon {
+      color: var(--accent);
       font-family: "Segoe UI Symbol", sans-serif;
       font-size: 2rem;
       font-weight: 400;
@@ -354,7 +340,7 @@
           </p>
         </div>
 
-        <div class="material-table-scroll overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/50 shadow-xl" tabindex="0" role="region" aria-label="Таблица свойств материалов">
+        <div class="material-table-scroll overflow-x-auto rounded-2xl border border-slate-800 shadow-xl" tabindex="0" role="region" aria-label="Таблица свойств материалов" data-i18n-aria-label="quality_materials_region">
           <table class="material-table">
             <caption class="sr-only" data-i18n="quality_materials_title">Материалы и их свойства</caption>
             <thead>
